@@ -1,0 +1,7 @@
+.git
+.gitignore
+.vercel
+.env*
+sync/admin-config.php
+sync/data/submissions.jsonl
+sync/error_log

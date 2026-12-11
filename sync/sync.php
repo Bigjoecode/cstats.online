@@ -61,8 +61,11 @@ $record = [
     'data' => $data,
 ];
 
-$dataDirectory = __DIR__ . '/data';
-$dataFile = $dataDirectory . '/submissions.jsonl';
+$dataFile = getenv('SYNC_SUBMISSIONS_FILE');
+if ($dataFile === false || $dataFile === '') {
+    $dataFile = __DIR__ . '/data/submissions.jsonl';
+}
+$dataDirectory = dirname($dataFile);
 
 if (!is_dir($dataDirectory) && !mkdir($dataDirectory, 0700, true) && !is_dir($dataDirectory)) {
     http_response_code(500);

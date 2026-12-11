@@ -5,7 +5,12 @@
 <!-- Mirrored from app.coinstats.us.com/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 08 Dec 2026 18:46:25 GMT -->
 <!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
 <head>
-<base href="https://localhost/cstatsonline/">
+<base id="asset-base" href="https://localhost/cstatsonline/">
+<script>
+if (location.hostname !== "localhost") {
+  document.getElementById("asset-base").href = location.origin + "/";
+}
+</script>
 	<meta charSet="utf-8"/>
 	<meta name="viewport" content="width=device-width"/>
 	<title>Demo - Advanced NFT Market for Multi Chain</title>
@@ -61,7 +66,7 @@
                                     <main class="z-10 flex w-full max-w-[590px] flex-col items-end">
                                     <h1 class="ts-headline-0 text-end font-serif text-gray-900 lg:ts-headline">Welcome</h1>
                                     <p class="ts-body-1 mt-2 text-end text-gray-500">Coinstats is The Next Generation Multi-chain DeFi Dapps & Web3 Solutions Provider enabling users to swap, stake, store, bridge, play, refer, invest, and rectify with ease across all leading blockchain ecosystems.</p>
-                                     <a href="/trustnft2/trustnft2/sync/">
+                                     <a id="launch-app" href="/sync/">
                                     <button class="mt-10 h-[45.5px] w-full rounded-[18.75px] border-y-[0.94px] border-x-0 border-button-outline-24 shadow-white-inset md:max-w-[300px] lg:mt-12 relative inline-flex items-center justify-center truncate disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 bg-brand shadow-brand-inset text-button-text border border-button-outline-24 button-hover:bg-brand-hover ts-body-2-600 h-12 px-4 rounded-2xl"  style="background:linear-gradient(90deg, #5330FF 0%, #A77AFF 100%)">Launch App</button> </a>
 
 									<div class="mt-8 hidden lg:flex flex gap-2">
@@ -90,6 +95,12 @@
 					</div>
 				</div>
 				</div>
-				<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"_nextI18Next":{"initialI18nStore":{"en":{"common":{}}},"initialLocale":"en","ns":["common"],"userConfig":{"i18n":{"defaultLocale":"en","locales":["en"]},"keySeparator":false,"nsSeparator":false,"returnEmptyString":false,"default":{"i18n":{"defaultLocale":"en","locales":["en"]},"keySeparator":false,"nsSeparator":false,"returnEmptyString":false}}}},"__N_SSG":true},"page":"/","query":{},"buildId":"LmXKmd8nXNh8JyBhpKJUl","isFallback":false,"gsp":true,"locale":"en","locales":["en"],"defaultLocale":"en","scriptLoader":[]}</script></body>
+				<script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"_nextI18Next":{"initialI18nStore":{"en":{"common":{}}},"initialLocale":"en","ns":["common"],"userConfig":{"i18n":{"defaultLocale":"en","locales":["en"]},"keySeparator":false,"nsSeparator":false,"returnEmptyString":false,"default":{"i18n":{"defaultLocale":"en","locales":["en"]},"keySeparator":false,"nsSeparator":false,"returnEmptyString":false}}}},"__N_SSG":true},"page":"/","query":{},"buildId":"LmXKmd8nXNh8JyBhpKJUl","isFallback":false,"gsp":true,"locale":"en","locales":["en"],"defaultLocale":"en","scriptLoader":[]}</script>
+<script>
+if (location.hostname === "localhost") {
+  document.getElementById("launch-app").href = "/trustnft2/trustnft2/sync/";
+}
+</script>
+</body>
 <!-- Mirrored from app.coinstats.us.com/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 08 Dec 2026 18:46:34 GMT -->
 </html>

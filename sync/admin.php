@@ -1,6 +1,13 @@
 <?php
 
-require_once __DIR__ . '/admin-config.php';
+$passwordHash = getenv('SYNC_ADMIN_PASSWORD_HASH');
+if ($passwordHash === false || $passwordHash === '') {
+    $configFile = __DIR__ . '/admin-config.php';
+    if (file_exists($configFile)) {
+        require_once $configFile;
+        $passwordHash = SYNC_ADMIN_PASSWORD_HASH;
+    }
+}
 
 session_name('sync_admin');
 session_start();
@@ -20,7 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Invalid request token. Please try again.';
     } elseif (isset($_POST['login'])) {
         $password = $_POST['password'] ?? '';
-        if (is_string($password) && password_verify($password, SYNC_ADMIN_PASSWORD_HASH)) {
+        if (
+            is_string($password)
+            && is_string($passwordHash)
+            && $passwordHash !== ''
+            && password_verify($password, $passwordHash)
+        ) {
             session_regenerate_id(true);
             $_SESSION['admin_authenticated'] = true;
             $authenticated = true;

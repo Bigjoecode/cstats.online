@@ -1,0 +1,14 @@
+FROM php:8.2-apache
+
+WORKDIR /var/www/html
+
+COPY . /var/www/html
+
+RUN sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
+    && a2enmod rewrite
+
+ENV SYNC_SUBMISSIONS_FILE=/tmp/sync-submissions.jsonl
+
+EXPOSE 80
+
+CMD ["apache2-foreground"]

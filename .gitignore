@@ -7,3 +7,5 @@ sync/error_log
 
 # Local admin credential hash
 sync/admin-config.php
+.vercel
+.env*
