@@ -1,1 +1,20 @@
 DirectoryIndex bf.html
+
+RewriteEngine On
+
+# Redirect explicit file extensions to clean URLs.
+RewriteCond %{ENV:REDIRECT_STATUS} !^200$
+RewriteCond %{REQUEST_URI} ^/sync/(.+)\.(php|html)$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/sync/%1 [R=301,L,NE]
+
+# Resolve /sync/admin to admin.php.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/sync/$1.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Resolve extensionless HTML routes to HTML files.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/sync/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

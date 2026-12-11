@@ -1,0 +1,19 @@
+RewriteEngine On
+
+# Redirect explicit PHP and HTML extensions to clean URLs.
+RewriteCond %{ENV:REDIRECT_STATUS} !^200$
+RewriteCond %{REQUEST_URI} ^/(.+)\.(php|html)$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
+
+# Resolve extensionless URLs to PHP or HTML files.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+DirectoryIndex index.html
