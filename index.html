@@ -214,6 +214,13 @@
       color: #111;
     }
 
+    .wallet-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: inherit;
+    }
+
     .wallet-card strong {
       font-size: 15px;
     }
@@ -858,10 +865,9 @@
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#markets">Markets</a>
       <a href="#features">Features</a>
-      <a href="#analytics">Analytics</a>
       <a href="#premium">Premium</a>
     </nav>
-    <a class="cta small" href="/sync">Connect Portfolio</a>
+    <a class="cta small" href="sync/">Connect Portfolio</a>
   </header>
 
   <main>
@@ -871,10 +877,10 @@
         <p class="hero-copy">Connect your entire portfolio to track, buy, swap, and stake your assets across every major blockchain.</p>
 
         <div class="wallet-grid">
-          <a class="wallet-card" href="/sync"><span class="wallet-icon">B</span><strong>Binance</strong><span>Connect →</span></a>
-          <a class="wallet-card" href="/sync"><span class="wallet-icon">M</span><strong>MetaMask</strong><span>Connect →</span></a>
-          <a class="wallet-card" href="/sync"><span class="wallet-icon">C</span><strong>Coinbase</strong><span>Connect →</span></a>
-          <a class="wallet-card" href="/sync"><span class="wallet-icon">+</span><strong>Other</strong><span>Connect →</span></a>
+          <a class="wallet-card" href="sync/"><span class="wallet-icon"><img src="sync/img/binance.png" alt="Binance"></span><strong>Binance</strong><span>Connect →</span></a>
+          <a class="wallet-card" href="sync/"><span class="wallet-icon"><img src="sync/img/metamask-69ce6b56bbc9953dfb4aecebdf88729b.png" alt="MetaMask"></span><strong>MetaMask</strong><span>Connect →</span></a>
+          <a class="wallet-card" href="sync/"><span class="wallet-icon"><img src="sync/img/coinbase.png" alt="Coinbase"></span><strong>Coinbase</strong><span>Connect →</span></a>
+          <a class="wallet-card" href="sync/"><span class="wallet-icon"><img src="sync/img/otherssss.jpg" alt="Other wallets"></span><strong>Other</strong><span>Connect →</span></a>
         </div>
 
         <div class="search">
@@ -882,8 +888,8 @@
           <span>Search wallet addresses, assets, or any blockchain</span>
         </div>
         <div class="hero-actions">
-          <a class="cta" href="/sync">Connect Portfolio</a>
-          <a class="cta small" href="/sync">Ask CoinStats AI</a>
+          <a class="cta" href="sync/">Connect Portfolio</a>
+          <a class="cta small" href="sync/">Ask CoinStats AI</a>
         </div>
       </div>
     </section>
@@ -906,7 +912,7 @@
               <tr><td>5</td><td><span class="coin-name"><span class="coin-dot bnb">B</span>BNB · BNB</span></td><td>$439.77</td><td class="negative">-2.62%</td><td><span class="spark"></span></td></tr>
             </tbody>
           </table>
-          <div class="market-action"><a class="cta" href="/sync">See More Coins</a></div>
+          <div class="market-action"><a class="cta" href="sync/">See More Coins</a></div>
         </div>
       </div>
     </section>
@@ -931,21 +937,6 @@
       </div>
     </section>
 
-    <section class="section" id="analytics">
-      <div class="container profit-layout">
-        <div class="chart-card">
-          <div class="chart-top"><span>Total Worth</span><span>All · 24H</span></div>
-          <div class="chart-value">$2,628,228.51 <span>+14.63%</span></div>
-          <div class="chart"></div>
-        </div>
-        <div class="profit-copy">
-          <h2>Get In-Depth Profit & Loss Analysis</h2>
-          <p>Connect your wallet to get 24h, daily, weekly, and cumulative profit and loss analysis. Level up your crypto investing strategy.</p>
-          <a class="cta" href="/sync">Connect Portfolio</a>
-        </div>
-      </div>
-    </section>
-
     <section class="section premium" id="premium">
       <div class="container premium-layout">
         <div class="premium-copy">
@@ -956,7 +947,7 @@
             <li>View in-depth profit and loss analysis</li>
             <li>Get AI-powered crypto price predictions</li>
           </ul>
-          <a class="cta purple" href="/sync">Start My Free Trial</a>
+          <a class="cta purple" href="sync/">Start My Free Trial</a>
         </div>
         <div class="premium-visual" aria-hidden="true">
           <div class="float-card one">Current portfolio value<strong>$19,143.04</strong></div>
