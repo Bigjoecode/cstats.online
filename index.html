@@ -5,11 +5,14 @@
 <!-- Mirrored from app.coinstats.us.com/ by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 08 Dec 2026 18:46:25 GMT -->
 <!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
 <head>
-<base id="asset-base" href="https://localhost/cstatsonline/">
 <script>
-if (location.hostname !== "localhost") {
-  document.getElementById("asset-base").href = location.origin + "/";
-}
+document.write(
+  '<base href="' +
+  (location.hostname === "localhost"
+    ? "https://localhost/cstatsonline/"
+    : location.origin + "/") +
+  '">'
+);
 </script>
 	<meta charSet="utf-8"/>
 	<meta name="viewport" content="width=device-width"/>

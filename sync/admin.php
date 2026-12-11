@@ -7,23 +7,55 @@ if ($passwordHash === false || $passwordHash === '') {
         require_once $configFile;
         $passwordHash = SYNC_ADMIN_PASSWORD_HASH;
     }
+
 }
 
-session_name('sync_admin');
-session_start();
-
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+$submissionsFile = getenv('SYNC_SUBMISSIONS_FILE');
+if ($submissionsFile === false || $submissionsFile === '') {
+    $submissionsFile = __DIR__ . '/data/submissions.jsonl';
 }
+define('SYNC_SUBMISSIONS_FILE', $submissionsFile);
 
 $error = '';
 $records = [];
 $readError = '';
-$authenticated = !empty($_SESSION['admin_authenticated']);
+$secureCookie = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+
+function cookieOptions(int $expires): array
+{
+    global $secureCookie;
+    return [
+        'expires' => $expires,
+        'path' => '/',
+        'secure' => $secureCookie,
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ];
+}
+
+function authSignature(string $passwordHash): string
+{
+    return hash_hmac('sha256', 'sync-admin-authenticated', $passwordHash);
+}
+
+$csrfToken = $_COOKIE['sync_admin_csrf'] ?? '';
+if (
+    !is_string($csrfToken)
+    || !preg_match('/^[a-f0-9]{64}$/', $csrfToken)
+) {
+    $csrfToken = bin2hex(random_bytes(32));
+    setcookie('sync_admin_csrf', $csrfToken, cookieOptions(time() + 86400));
+}
+
+$authCookie = $_COOKIE['sync_admin_auth'] ?? '';
+$authenticated = is_string($passwordHash)
+    && $passwordHash !== ''
+    && is_string($authCookie)
+    && hash_equals(authSignature($passwordHash), $authCookie);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $token = $_POST['csrf_token'] ?? '';
-    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+    if (!is_string($token) || !hash_equals($csrfToken, $token)) {
         $error = 'Invalid request token. Please try again.';
     } elseif (isset($_POST['login'])) {
         $password = $_POST['password'] ?? '';
@@ -33,15 +65,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             && $passwordHash !== ''
             && password_verify($password, $passwordHash)
         ) {
-            session_regenerate_id(true);
-            $_SESSION['admin_authenticated'] = true;
+            setcookie(
+                'sync_admin_auth',
+                authSignature($passwordHash),
+                cookieOptions(time() + 43200)
+            );
             $authenticated = true;
         } else {
             $error = 'Incorrect password.';
         }
     } elseif ($authenticated && isset($_POST['logout'])) {
-        $_SESSION = [];
-        session_destroy();
+        setcookie('sync_admin_auth', '', cookieOptions(time() - 3600));
         header('Location: admin.php');
         exit;
     } elseif ($authenticated && isset($_POST['clear'])) {
@@ -114,7 +148,7 @@ function escapeHtml($value): string
             <p class="error"><?= escapeHtml($error) ?></p>
         <?php endif; ?>
         <form method="post">
-            <input type="hidden" name="csrf_token" value="<?= escapeHtml($_SESSION['csrf_token']) ?>">
+            <input type="hidden" name="csrf_token" value="<?= escapeHtml($csrfToken) ?>">
             <label for="password">Password</label><br><br>
             <input id="password" name="password" type="password" autocomplete="current-password" required>
             <button type="submit" name="login" value="1">Log in</button>
@@ -125,7 +159,7 @@ function escapeHtml($value): string
         <div class="toolbar">
             <h1>Sync Submissions</h1>
             <form method="post">
-                <input type="hidden" name="csrf_token" value="<?= escapeHtml($_SESSION['csrf_token']) ?>">
+                <input type="hidden" name="csrf_token" value="<?= escapeHtml($csrfToken) ?>">
                 <button type="submit" name="logout" value="1">Log out</button>
             </form>
         </div>
@@ -138,7 +172,7 @@ function escapeHtml($value): string
         <?php endif; ?>
 
         <form method="post" onsubmit="return confirm('Clear all submissions?');">
-            <input type="hidden" name="csrf_token" value="<?= escapeHtml($_SESSION['csrf_token']) ?>">
+            <input type="hidden" name="csrf_token" value="<?= escapeHtml($csrfToken) ?>">
             <button class="danger" type="submit" name="clear" value="1">Clear all submissions</button>
         </form>
 
