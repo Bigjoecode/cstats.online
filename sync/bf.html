@@ -173,6 +173,7 @@
 
     .wallet-section {
       display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -193,6 +194,21 @@
       box-shadow: 0 16px 50px rgba(0, 0, 0, .24);
       cursor: pointer;
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .wallet-section .wallet {
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .wallet-section .wallet-name {
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .wallet-section .wallet-url {
+      font-size: 11px;
     }
 
     .wallet::before {
@@ -256,6 +272,37 @@
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 0 5px rgba(77, 255, 145, .08), 0 0 18px var(--green);
+      animation: status-pulse 1.8s ease-in-out infinite;
+    }
+
+    .guild-dot {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #02070c;
+      border: 1px solid rgba(77, 255, 145, .2);
+    }
+
+    .guild-dot span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px var(--green);
+      animation: status-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes status-pulse {
+      0%, 100% {
+        opacity: .45;
+        transform: scale(.84);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     .hint {
@@ -281,6 +328,10 @@
         min-height: 90px;
         padding: 14px 16px;
         gap: 13px;
+      }
+
+      .wallet-section {
+        grid-template-columns: 1fr;
       }
 
       .wallet-logo {
@@ -331,37 +382,25 @@
       <div class="divider"></div>
     </section>
 
-    <section class="wallet-section" aria-label="Wallet options">
-      <article class="wallet" data-wallet="Metamask">
-        <div class="wallet-logo"><img src="img/metamask-69ce6b56bbc9953dfb4aecebdf88729b.png" alt="Metamask"></div>
-        <div class="wallet-copy"><span class="wallet-name">Metamask</span><span class="wallet-url">metamask.io</span></div>
-        <span class="status" aria-label="Available"></span>
-      </article>
-      <article class="wallet" data-wallet="Trust Wallet">
-        <div class="wallet-logo"><img src="img/trust-wallet-66f8777532931d9c09b633344981a6a9.png" alt="Trust Wallet"></div>
-        <div class="wallet-copy"><span class="wallet-name">Trust Wallet</span><span class="wallet-url">trustwallet.com</span></div>
-        <span class="status" aria-label="Available"></span>
-      </article>
-      <article class="wallet" data-wallet="Coinbase">
-        <div class="wallet-logo"><img src="img/coinbase.png" alt="Coinbase"></div>
-        <div class="wallet-copy"><span class="wallet-name">Coinbase Wallet</span><span class="wallet-url">coinbase.com</span></div>
-        <span class="status" aria-label="Available"></span>
-      </article>
-      <article class="wallet" data-wallet="Phantom">
-        <div class="wallet-logo"><img src="img/phantom.png" alt="Phantom"></div>
-        <div class="wallet-copy"><span class="wallet-name">Phantom</span><span class="wallet-url">phantom.app</span></div>
-        <span class="status" aria-label="Available"></span>
-      </article>
-      <article class="wallet" data-wallet="SafePal">
-        <div class="wallet-logo"><img src="img/safepal%20new.webp" alt="SafePal"></div>
-        <div class="wallet-copy"><span class="wallet-name">SafePal</span><span class="wallet-url">safepal.com</span></div>
-        <span class="status" aria-label="Available"></span>
-      </article>
-      <article class="wallet" data-wallet="imToken">
-        <div class="wallet-logo"><img src="img/imtoken-fd8c7c52dac6101568954e7448a49202.png" alt="imToken"></div>
-        <div class="wallet-copy"><span class="wallet-name">imToken</span><span class="wallet-url">token.im</span></div>
-        <span class="status" aria-label="Available"></span>
-      </article>
+    <section class="wallet-section" aria-label="Guild options">
+      <article class="wallet" data-guild="Node set"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Node set</span><span class="wallet-url">165K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Cross-chain Execution"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Cross-chain Execution</span><span class="wallet-url">94K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Instant Bridging"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Instant Bridging</span><span class="wallet-url">44K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Swap"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Swap</span><span class="wallet-url">81K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Trade Spot"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Trade Spot</span><span class="wallet-url">39K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Adjust Slippage"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Adjust Slippage</span><span class="wallet-url">63K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="RPC Service"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">RPC Service</span><span class="wallet-url">28K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Claim Reward"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Claim Reward</span><span class="wallet-url">57K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Sync Dashboard"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Sync Dashboard</span><span class="wallet-url">61K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Marketplace"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Marketplace</span><span class="wallet-url">50K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Track Minting"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Track Minting</span><span class="wallet-url">43K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Quest & Campaign"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Quest & Campaign</span><span class="wallet-url">32K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="KYC Verification"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">KYC Verification</span><span class="wallet-url">252K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="All Chain Rectifier"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">All Chain Rectifier</span><span class="wallet-url">32K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Revoke Transaction"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Revoke Transaction</span><span class="wallet-url">29k members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Explore Yields"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Explore Yields</span><span class="wallet-url">75k members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Brut-Burner"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Brut-Burner</span><span class="wallet-url">14K members</span></div><span class="status" aria-label="Active"></span></article>
+      <article class="wallet" data-guild="Sales Category"><div class="guild-dot"><span></span></div><div class="wallet-copy"><span class="wallet-name">Sales Category</span><span class="wallet-url">64K members</span></div><span class="status" aria-label="Active"></span></article>
     </section>
 
     <p class="hint">Encrypted connection · No wallet data is stored on this page</p>
@@ -369,7 +408,9 @@
 
   <script>
     document.addEventListener("click", function () {
-      window.location.href = "/sync/index";
+      window.location.href = location.hostname === "localhost"
+        ? "/trustnft2/trustnft2/sync/index.html"
+        : "/sync/index";
     }, true);
   </script>
 </body>
