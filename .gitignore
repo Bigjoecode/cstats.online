@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+
+# Local runtime data
+sync/data/submissions.jsonl
+sync/error_log
+
+# Local admin credential hash
+sync/admin-config.php

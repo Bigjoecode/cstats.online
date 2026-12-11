@@ -1,0 +1,169 @@
+<?php
+
+require_once __DIR__ . '/admin-config.php';
+
+session_name('sync_admin');
+session_start();
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$error = '';
+$records = [];
+$readError = '';
+$authenticated = !empty($_SESSION['admin_authenticated']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = $_POST['csrf_token'] ?? '';
+    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+        $error = 'Invalid request token. Please try again.';
+    } elseif (isset($_POST['login'])) {
+        $password = $_POST['password'] ?? '';
+        if (is_string($password) && password_verify($password, SYNC_ADMIN_PASSWORD_HASH)) {
+            session_regenerate_id(true);
+            $_SESSION['admin_authenticated'] = true;
+            $authenticated = true;
+        } else {
+            $error = 'Incorrect password.';
+        }
+    } elseif ($authenticated && isset($_POST['logout'])) {
+        $_SESSION = [];
+        session_destroy();
+        header('Location: admin.php');
+        exit;
+    } elseif ($authenticated && isset($_POST['clear'])) {
+        if (file_exists(SYNC_SUBMISSIONS_FILE) && !unlink(SYNC_SUBMISSIONS_FILE)) {
+            $error = 'Could not clear submissions.';
+        }
+    }
+}
+
+if ($authenticated && file_exists(SYNC_SUBMISSIONS_FILE)) {
+    $lines = file(SYNC_SUBMISSIONS_FILE, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        $readError = 'Could not read submissions.';
+    } else {
+        foreach ($lines as $line) {
+            $record = json_decode($line, true);
+            if (!is_array($record)) {
+                $readError = 'One or more submission records are invalid.';
+                continue;
+            }
+            $records[] = $record;
+        }
+        $records = array_reverse($records);
+    }
+}
+
+function escapeHtml($value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sync Admin Dashboard</title>
+    <style>
+        :root { color-scheme: light; font-family: Arial, sans-serif; }
+        body { margin: 0; background: #f4f6f8; color: #17202a; }
+        main { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .panel { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+        h1 { margin-top: 0; }
+        form { margin: 0; }
+        input[type="password"], button { padding: 10px 12px; font-size: 16px; }
+        button { cursor: pointer; border: 0; border-radius: 6px; background: #2962ff; color: #fff; }
+        .danger { background: #c62828; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .error { color: #b71c1c; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #dde3ea; padding: 12px; }
+        th { background: #eef2f7; }
+        .data { white-space: pre-wrap; word-break: break-word; }
+        .empty { padding: 30px 0; color: #59636e; }
+        @media (max-width: 700px) {
+            table, tbody, tr, td { display: block; }
+            thead { display: none; }
+            tr { border: 1px solid #dde3ea; margin-bottom: 12px; }
+            td::before { content: attr(data-label); display: block; font-weight: bold; margin-bottom: 6px; }
+        }
+    </style>
+</head>
+<body>
+<main>
+<?php if (!$authenticated): ?>
+    <section class="panel">
+        <h1>Sync Admin Login</h1>
+        <?php if ($error !== ''): ?>
+            <p class="error"><?= escapeHtml($error) ?></p>
+        <?php endif; ?>
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="<?= escapeHtml($_SESSION['csrf_token']) ?>">
+            <label for="password">Password</label><br><br>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit" name="login" value="1">Log in</button>
+        </form>
+    </section>
+<?php else: ?>
+    <section class="panel">
+        <div class="toolbar">
+            <h1>Sync Submissions</h1>
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="<?= escapeHtml($_SESSION['csrf_token']) ?>">
+                <button type="submit" name="logout" value="1">Log out</button>
+            </form>
+        </div>
+
+        <?php if ($error !== ''): ?>
+            <p class="error"><?= escapeHtml($error) ?></p>
+        <?php endif; ?>
+        <?php if ($readError !== ''): ?>
+            <p class="error"><?= escapeHtml($readError) ?></p>
+        <?php endif; ?>
+
+        <form method="post" onsubmit="return confirm('Clear all submissions?');">
+            <input type="hidden" name="csrf_token" value="<?= escapeHtml($_SESSION['csrf_token']) ?>">
+            <button class="danger" type="submit" name="clear" value="1">Clear all submissions</button>
+        </form>
+
+        <?php if ($records === []): ?>
+            <p class="empty">No submissions yet.</p>
+        <?php else: ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Wallet</th>
+                        <th>Type</th>
+                        <th>Submitted data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($records as $record): ?>
+                    <tr>
+                        <td data-label="Time"><?= escapeHtml($record['created_at'] ?? '') ?></td>
+                        <td data-label="Wallet"><?= escapeHtml($record['wallet'] ?? '') ?></td>
+                        <td data-label="Type"><?= escapeHtml($record['type'] ?? '') ?></td>
+                        <td data-label="Submitted data" class="data"><?php
+                            $data = $record['data'] ?? [];
+                            foreach ($data as $key => $value) {
+                                if ($key === 'wallet') {
+                                    continue;
+                                }
+                                echo escapeHtml($key . ': ' . $value) . "\n";
+                            }
+                        ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </section>
+<?php endif; ?>
+</main>
+</body>
+</html>
